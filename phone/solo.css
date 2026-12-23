@@ -1,0 +1,19 @@
+/* Phone setup screen (phone app only) */
+#solo { position: fixed; inset: 0; z-index: 90; overflow-y: auto; background: #0c0b0b; padding: calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)); }
+.solo-in { max-width: 480px; margin: 0 auto; display: grid; gap: 14px; }
+.solo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.solo-head h2 { margin: 0; font-size: 22px; }
+.solo-card { padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: #181514; }
+.solo-card h3 { margin: 0 0 8px; font-size: 16px; }
+.solo-card p, .solo-card ol { margin: 0 0 12px; color: #b9b1ac; font-size: 14px; line-height: 1.5; }
+.solo-card ol { padding-left: 20px; }
+.solo-card summary { min-height: 28px; font-weight: 600; cursor: pointer; }
+.solo-card .btn, #solo-erase { display: block; width: 100%; min-height: 46px; box-sizing: border-box; text-align: center; line-height: 28px; text-decoration: none; }
+.solo-f { display: block; margin: 12px 0; font-size: 13px; color: #b9b1ac; }
+.solo-f input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; min-height: 46px; font-size: 16px; }
+.solo-note { margin: 0; color: #ff9d86; font-size: 14px; line-height: 1.5; }
+.solo-note:empty { display: none; }
+.solo-note.good { color: #8fd6a4; }
+.solo-ver { margin: 0; text-align: center; font-size: 12px; color: #8d8580; }
+.solo-open { display: block; margin: 22px auto 8px; min-height: 44px; }
+.solo-copybox { position: fixed; top: 0; left: 0; opacity: 0; font-size: 16px; }
