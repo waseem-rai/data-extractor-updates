@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2120"/>
+      <stop offset="0.55" stop-color="#121011"/>
+      <stop offset="1" stop-color="#070707"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#ff8a6a" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#a8775a" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bdb6b1"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa184"/>
+      <stop offset="1" stop-color="#ff5a36"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#glow)"/>
+  <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="4"/>
+
+  <!-- the D -->
+  <path d="M150 112 H250 A144 144 0 0 1 250 400 H150 Z" fill="none" stroke="url(#silver)" stroke-width="46" stroke-linejoin="round"/>
+
+  <!-- assignment lines from the hub to three nodes on the curve -->
+  <g stroke="#ff7b5a" stroke-width="14" stroke-linecap="round" opacity="0.9">
+    <line x1="232" y1="256" x2="318" y2="172"/>
+    <line x1="232" y1="256" x2="352" y2="256"/>
+    <line x1="232" y1="256" x2="318" y2="340"/>
+  </g>
+  <circle cx="232" cy="256" r="36" fill="url(#coral)"/>
+  <circle cx="232" cy="256" r="13" fill="#1a1414"/>
+
+  <!-- the three services -->
+  <circle cx="318" cy="172" r="24" fill="#f7b500" stroke="#121011" stroke-width="8"/>
+  <circle cx="352" cy="256" r="24" fill="#34c77b" stroke="#121011" stroke-width="8"/>
+  <circle cx="318" cy="340" r="24" fill="#b07cff" stroke="#121011" stroke-width="8"/>
+</svg>
