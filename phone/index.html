@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Data Assign">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.airtable.com https://sheets.googleapis.com https://www.googleapis.com https://oauth2.googleapis.com">
+  <title>Diginet Data Assign</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="solo.css">
+</head>
+<body class="phone">
+  <div class="glow" aria-hidden="true"></div>
+  <nav class="sidebar">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" class="logo">
+      <div><div class="brand-name">Diginet</div><div class="brand-sub">Data Assign</div></div>
+    </div>
+    <button class="nav active" data-view="copy"><span class="dot cp"></span>Copy data</button>
+    <button class="nav" data-view="spotlights"><span class="dot dr"></span>Find Spotlights</button>
+    <button class="nav" data-view="airtable"><span class="dot at"></span>Airtable</button>
+    <button class="nav" data-view="sheets"><span class="dot gs"></span>Google Sheets</button>
+    <button class="nav" data-view="revisions" id="nav-rev"><span class="dot rv" id="rv-dot"></span>Revisions<span class="rv-count" id="rv-count"></span></button>
+    <div class="spacer"></div>
+    <button class="side-btn pc-only" id="side-update" type="button" hidden><span class="lamp"></span><span class="side-text">Update</span></button>
+    <button class="nav pc-only" data-view="team" id="nav-team" hidden><span class="dot tm"></span>Team access</button>
+    <button class="nav" data-view="settings"><span class="dot st"></span>Settings</button>
+  </nav>
+
+  <main>
+    <!-- Copy jobs -->
+    <section id="view-copy" class="view active">
+      <div class="page-head"><h1>Copy data</h1></div>
+      <div class="jobs stage"><div class="stack" id="stack">
+        <!-- Job 1 -->
+        <div class="card job fc" id="job1">
+          <div class="fc-head">
+            <button type="button" class="fc-open" data-job="job1" aria-expanded="true" aria-controls="job1-body" title="Puts the Video Edit videos from Airtable under each editor's rows in the latest block of the month tab. Videos already in this month's or last month's tab are skipped."><span class="sq c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="fc-name"><b>Assign videos</b><small class="s-open">Airtable to Sheets</small><small class="s-shut" id="j1-short">Counting…</small><small class="s-run" id="j1-who"></small></span></button>
+            <b class="fc-pct" id="j1-pct"></b>
+            <span class="job-ref"><span class="job-upd" id="j1-upd"></span><button type="button" class="btn ghost" id="j1-refresh" title="Read Airtable and the sheet again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7"/><path d="M20 5v6h-6"/></svg>Refresh</button></span><button type="button" class="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.9.5 1.9 3.1 0 3.5a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.9-3 1.9-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.300-.9-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.9-.4-1.9-3 0-3.5a1.7 1.7 0 0 0 1-2.5c-.9-1.6.9-3.3 2.4-2.4a1.7 1.7 0 0 0 2.6-1.1z"/><circle cx="12" cy="12" r="3"/></svg></button><svg class="ic fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></div>
+          <div class="run">
+            <div class="tube" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="j1-tube"><i id="j1-fill"></i></div>
+            <div class="run-foot"><span id="j1-count" aria-live="polite"></span><button type="button" class="btn stop" id="j1-stop">Stop</button></div>
+          </div>
+          <div class="fc-body" id="job1-body">
+          <div class="dash" id="j1-dash">
+            <div class="dash-left"><b id="j1-left">–</b><span id="j1-left-note">left to assign</span></div>
+            <div class="dash-side">
+              <div class="dash-row"><span id="j1-n-gs"></span><span id="j1-n-at"></span></div>
+              <div class="dash-bar"><i id="j1-bar"></i></div>
+            </div>
+          </div>
+          <div class="jtabs" role="tablist">
+            <button type="button" class="jtab on" data-panel="pick"><span class="jt-name">What to assign</span><span class="jt-sum" id="j1-sum-pick"></span></button>
+            <button type="button" class="jtab" data-panel="source"><span class="jt-name">Airtable</span><span class="jt-sum" id="j1-sum-source"></span></button>
+            <button type="button" class="jtab" data-panel="target"><span class="jt-name">Google Sheet</span><span class="jt-sum" id="j1-sum-target"></span></button>
+            <button type="button" class="jtab" data-panel="columns"><span class="jt-name">Columns</span><span class="jt-sum" id="j1-sum-columns"></span></button>
+          </div>
+          <div class="jpanel on" data-panel="pick">
+            <div class="xe" id="j1-exclude"></div>
+          </div>
+          <div class="jpanel" data-panel="source">
+            <div class="form-grid">
+              <label>Base<select id="j1-base"></select></label>
+              <label>Table<select id="j1-table"></select></label>
+              <label>View<select id="j1-view"></select></label>
+              <label>Video code field<select id="j1-key"></select></label>
+              <label class="wide">Only rows where<span class="pair"><select id="j1-ffield"></select><input id="j1-fvalue" type="text" placeholder="value, e.g. Video Edit"></span></label>
+            </div>
+          </div>
+          <div class="jpanel" data-panel="target">
+            <div class="form-grid">
+              <label class="wide">Sheet link<input id="j1-sheet" type="text" placeholder="Paste the Google Sheets link"></label>
+              <label>Tab<select id="j1-tab"></select></label>
+              <label>Video code column<select id="j1-skey"></select></label>
+              <label>Group rows by<select id="j1-group"></select></label>
+              <label>Put new videos<select id="j1-place">
+                <option value="editors">Under each editor in the latest block</option>
+                <option value="newBlock">In a new dated block at the bottom</option>
+              </select></label>
+              <label id="j1-title-row">Block heading<input id="j1-title" type="text"></label>
+            </div>
+          </div>
+          <div class="jpanel" data-panel="columns">
+            <p class="muted small panel-note">Sheet column ← Airtable field</p>
+            <div id="j1-map" class="map-list"><span class="muted small">Open the sheet and pick the table to see the columns.</span></div>
+          </div>
+          <div class="row actions-row"><button class="btn primary" id="j1-run">Assign videos</button><button class="btn ghost" id="j1-preview">Preview</button><span id="j1-status" class="muted small"></span><span class="picks"><span class="dp" id="j1-dates"></span><label class="inline pill-select" title="Editor"><select id="j1-editor" aria-label="Editor"><option value="">All editors</option></select></label></span></div>
+          <div id="j1-result" class="result-box"></div>
+          </div>
+          <span class="bdg" id="j1-bdg" hidden></span>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="card job fc shut" id="job2">
+          <div class="fc-head">
+            <button type="button" class="fc-open" data-job="job2" aria-expanded="false" aria-controls="job2-body" title="Finds each sheet row's video in Airtable by its code and copies its Final Video (story) link and Spotlight link into it."><span class="sq "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg></span><span class="fc-name"><b>Copy links</b><small class="s-open">Sheets to Airtable</small><small class="s-shut" id="j2-short">Counting…</small><small class="s-run" id="j2-who"></small></span></button>
+            <b class="fc-pct" id="j2-pct"></b>
+            <span class="job-ref"><span class="job-upd" id="j2-upd"></span><button type="button" class="btn ghost" id="j2-refresh" title="Read Airtable and the sheet again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7"/><path d="M20 5v6h-6"/></svg>Refresh</button></span><button type="button" class="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.9.5 1.9 3.1 0 3.5a1.7 1.7 0 0 0-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.9-3 1.9-3.4 0a1.7 1.7 0 0 0-2.6-1c-1.5.9-3.300-.9-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.9-.4-1.9-3 0-3.5a1.7 1.7 0 0 0 1-2.5c-.9-1.6.9-3.3 2.4-2.4a1.7 1.7 0 0 0 2.6-1.1z"/><circle cx="12" cy="12" r="3"/></svg></button><svg class="ic fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></div>
+          <div class="run">
+            <div class="tube" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="j2-tube"><i id="j2-fill"></i></div>
+            <div class="run-foot"><span id="j2-count" aria-live="polite"></span><button type="button" class="btn stop" id="j2-stop">Stop</button></div>
+          </div>
+          <div class="fc-body" id="job2-body">
+          <div class="dash" id="j2-dash">
+            <div class="dash-left"><b id="j2-left">–</b><span id="j2-left-note">links left to copy</span></div>
+            <div class="dash-side">
+              <div class="dash-row"><span id="j2-n-at"></span><span id="j2-n-gs"></span></div>
+              <div class="dash-bar"><i id="j2-dash-bar"></i></div>
+            </div>
+          </div>
+          <div class="jtabs" role="tablist">
+            <button type="button" class="jtab on" data-panel="pick"><span class="jt-name">Pub Dates</span><span class="jt-sum" id="j2-sum-pick"></span></button>
+            <button type="button" class="jtab" data-panel="source"><span class="jt-name">Google Sheet</span><span class="jt-sum" id="j2-sum-source"></span></button>
+            <button type="button" class="jtab" data-panel="target"><span class="jt-name">Airtable</span><span class="jt-sum" id="j2-sum-target"></span></button>
+            <button type="button" class="jtab" data-panel="links"><span class="jt-name">Links</span><span class="jt-sum" id="j2-sum-links"></span></button>
+            <button type="button" class="jtab" data-panel="except"><span class="jt-name">Exceptions</span><span class="jt-sum" id="j2-sum-except"></span></button>
+          </div>
+          <div class="jpanel" data-panel="source">
+            <div class="form-grid">
+              <label class="wide">Sheet link<input id="j2-sheet" type="text" placeholder="Paste the Google Sheets link"></label>
+              <label>Tab<select id="j2-tab"></select></label>
+              <label>Video code column<select id="j2-skey"></select></label>
+            </div>
+          </div>
+          <div class="jpanel" data-panel="target">
+            <div class="form-grid">
+              <label>Base<select id="j2-base"></select></label>
+              <label>Table<select id="j2-table"></select></label>
+              <label>Video code field<select id="j2-akey"></select></label>
+            </div>
+          </div>
+          <div class="jpanel" data-panel="links">
+            <p class="muted small panel-note">Sheet column → Airtable field. Leave a row on "Skip" to not copy that link.</p>
+            <div class="map-row"><span class="map-name">Final Video (story)</span><select id="j2-s-video"></select><span class="arrow">→</span><select id="j2-a-video"></select></div>
+            <div class="map-row"><span class="map-name">Spotlight Link</span><select id="j2-s-spot"></select><span class="arrow">→</span><select id="j2-a-spot"></select></div>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="j2-overwrite"> Replace links that are already filled in but different</label>
+              <label class="check"><input type="checkbox" id="j2-create"> Add a new Airtable record when no match is found</label>
+            </div>
+          </div>
+          <div class="jpanel" data-panel="except">
+            <div class="exc-grid">
+              <label class="exc"><span>Don't upload <b>Spotlight</b> links for</span>
+                <textarea id="j2-skip-spot" rows="5" placeholder="One per line: a show (e.g. Horror) or a video code (e.g. DH - P0120)"></textarea></label>
+              <label class="exc"><span>Don't upload <b>story</b> links for</span>
+                <textarea id="j2-skip-story" rows="5" placeholder="One per line: a show (e.g. Horror) or a video code (e.g. DH - P0120)"></textarea></label>
+            </div>
+            <div class="cm-note"><b>CM Sheet shows</b> — their Spotlight link is the row's CM Sheet link, never the Drive folder, and only when that CM Sheet tab's <b>Final Video Links</b> / <b>Final Drive Links</b> column (or <b>Drive Link</b> column, in sheets that use that) has something filled in. Sheets with none of these columns use their <b>Spotlight</b> column instead: Beautification, Fail Club, Horror, Beautified, MakeUp'd, Art Session, Hackable, Close Encounters, The Knot, Dr Hacks, Ride or Die, Beautilicious, SUPER HUMANS, Travel Diaries, Creative Genius, Lev, Viral Snap.</div>
+          </div>
+          <div class="row actions-row">
+            <button class="btn primary" id="j2-run">Copy links</button><button class="btn ghost" id="j2-preview">Preview</button>
+            <span id="j2-status" class="muted small"></span>
+            <span class="picks"><span class="dp" id="j2-dates"></span></span>
+          </div>
+          <div id="j2-result" class="result-box"></div>
+          </div>
+          <span class="bdg" id="j2-bdg" hidden></span>
+        </div>
+
+        <!-- Find Spotlights: opens its own tab -->
+        <div class="card fc fd shut" id="go-spot">
+          <div class="fc-head"><button type="button" class="fc-open"><span class="sq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700 9.600 9z"/></svg></span><span class="fc-name"><b>Find Spotlights</b><small>Search Google Drive</small></span></button><svg class="ic fc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7l5 5-5 5"/></svg></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- Find Spotlights -->
+    <section id="view-spotlights" class="view">
+      <div class="page-head"><h1>Find Spotlights</h1></div>
+      <div class="jobs stage"><div class="stack" id="sp-stack">
+        <!-- Google Drive, read only -->
+        <div class="card job fc" id="job3">
+          <div class="fc-head"><span class="sq c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.500 15.500L20 20"/></svg></span><span class="fc-name"><b>Search Google Drive</b><small>One video code per line</small></span></div>
+          <div class="jpanel on" data-panel="pick">
+            <textarea id="j3-codes" rows="4" spellcheck="false" aria-label="Video codes, one per line"></textarea>
+          </div>
+          <div class="row actions-row">
+            <button class="btn primary" id="j3-run">Find spotlights</button><button class="btn ghost" id="j3-folder" title="One link per code: its Spotlight folder">Find SL Folders</button>
+            <button class="btn ghost j3-connect" id="j3-connect" hidden title="Opens Google in your browser to allow read-only Drive access (one time)">Connect Drive</button>
+            <span id="j3-status" class="muted small"></span>
+            <div class="progress" id="j3-progress" hidden><div class="progress-bar" id="j3-bar"></div></div>
+          </div>
+        </div>
+        <!-- Pops up under the search card once there are results -->
+        <div class="card fc fd" id="j3-card">
+          <div class="fc-head"><span class="sq g"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg></span><span class="fc-name"><b>Results</b><small>Links from Google Drive</small></span>
+            <span class="j3-out" hidden><button class="btn ghost" id="j3-copy" title="One line per code, blanks kept so rows stay in order. SL 1, SL 2 … go into side-by-side columns.">Copy links</button><button class="btn ghost" id="j3-csv">Save CSV</button></span></div>
+          <div id="j3-result" class="result-box"></div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- Airtable: Video Editing interface -->
+    <section id="view-airtable" class="view">
+      <div class="page-head"><span class="eyebrow">Master Interface</span><h1>Video Editing</h1><p id="at-sub">Videos in Video Edit, grouped by Pub Date — same as the Airtable interface.</p></div>
+      <header class="toolbar">
+        <input id="at-search" type="search" placeholder="Search show, code, editor…">
+        <select id="at-editor"><option value="">All editors</option></select>
+        <select id="at-manager"><option value="">All managers</option></select>
+        <select id="at-range"><option value="upcoming">Pub Date today or later</option><option value="all">All Pub Dates</option></select>
+        <div class="grow"></div>
+        <span id="at-count" class="muted"></span>
+        <button id="at-refresh" class="btn">Refresh</button>
+      </header>
+      <div id="at-grid" class="grid-wrap"><div class="empty">Loading…</div></div>
+    </section>
+
+    <!-- Revisions (Master Interface → Video Revision) -->
+    <section id="view-revisions" class="view">
+      <div class="page-head"><span class="eyebrow">Master Interface</span><h1>Video Revision</h1><p id="rv-sub">Videos in Video Revision, same as the Airtable interface. Checked every minute; the red light blinks when a new one comes in.</p></div>
+      <header class="toolbar">
+        <input id="rv-search" type="search" placeholder="Search show, code, editor…">
+        <select id="rv-editor"><option value="">All editors</option></select>
+        <div class="grow"></div>
+        <span id="rv-checked" class="muted small"></span>
+        <span id="rv-total" class="muted"></span>
+        <button id="rv-refresh" class="btn">Refresh</button>
+      </header>
+      <div id="rv-grid" class="grid-wrap"><div class="empty">Loading…</div></div>
+      <aside id="rv-panel" class="rv-panel" hidden>
+        <div class="rv-panel-top"><button class="btn small" id="rv-prev" title="Previous">⌃</button><button class="btn small" id="rv-next" title="Next">⌄</button><div class="grow"></div><button class="btn small" id="rv-open-at" title="Open in Airtable">↗</button><button class="btn small" id="rv-close" title="Close">✕</button></div>
+        <div class="rv-panel-body" id="rv-panel-body"></div>
+      </aside>
+    </section>
+
+    <!-- Google Sheets -->
+    <section id="view-sheets" class="view">
+      <div class="page-head"><span class="eyebrow">Google Sheets</span><h1>Snapchat Editing 2026</h1><p id="gs-sub">Each dated block of the month, grouped by editor. Click a cell to edit it.</p></div>
+      <header class="toolbar">
+        <select id="gs-tab" disabled><option value="">Month…</option></select>
+        <select id="gs-block"><option value="">All blocks</option></select>
+        <select id="gs-editor"><option value="">All editors</option></select>
+        <input id="gs-search" type="search" placeholder="Search show, code…">
+        <div class="grow"></div>
+        <span id="gs-count" class="muted"></span>
+        <button id="gs-refresh" class="btn">Refresh</button>
+        <button id="gs-openweb" class="btn">Open in Google</button>
+      </header>
+      <div id="gs-grid" class="grid-wrap"><div class="empty">Loading…</div></div>
+    </section>
+
+    <!-- Team access (owner's copy only) -->
+    <section id="view-team" class="view">
+      <div class="settings">
+        <h1>Team access</h1>
+        <p class="muted">Send each person their own zip. A key works for 30 days from the day you give it, then that copy locks. Publishing an update does not add days: click Renew 30 days when someone should keep working.</p>
+        <div class="card">
+          <form class="row" id="team-add"><input id="team-name" type="text" maxlength="40" placeholder="Name" aria-label="Name" class="wide"><button class="btn primary" type="submit">Add person</button></form>
+        </div>
+        <div class="card">
+          <h2>Team <span class="badge" id="team-count"></span></h2>
+          <div id="team-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view">
+      <div class="settings">
+        <span class="eyebrow">Settings</span>
+        <h1>Connections</h1>
+        <p class="muted">Keys are stored only on this computer, encrypted with your Windows account. You add them once.</p>
+
+        <div class="card">
+          <h2><span class="dot at"></span>Airtable <span id="st-airtable" class="badge"></span></h2>
+          <p class="muted small">Works for any employee — it only reaches the bases you can already open.</p>
+          <ol>
+            <li>Open <a href="https://airtable.com/create/tokens" data-ext>airtable.com/create/tokens</a> and click <strong>Create token</strong>. Name it <em>Data Assign</em>.</li>
+            <li>Click <strong>+ Add a scope</strong> four times: <code>data.records:read</code>, <code>data.records:write</code>, <code>schema.bases:read</code>, <code>data.recordComments:read</code> (for revision comments).</li>
+            <li>Click <strong>+ Add a base</strong> and pick <strong>Snapchat v7.0</strong>. Click <strong>Create token</strong>, copy it, paste it here.</li>
+          </ol>
+          <div class="row"><input id="in-airtable" type="password" placeholder="pat…" class="wide"><button class="btn primary" data-save="airtable">Save</button><button class="btn" data-test="airtable">Test</button></div>
+          <div class="result" id="res-airtable"></div>
+        </div>
+
+        <div class="card" id="google-card">
+          <h2><span class="dot gs"></span>Google Sheets <span id="st-google" class="badge"></span></h2>
+          <p class="muted small">Signs in as you with your own Google Client ID, so the app opens every sheet your account can open.</p>
+          <ol>
+            <li>In <a href="https://console.cloud.google.com/apis/library/sheets.googleapis.com" data-ext>Google Cloud</a>, turn on the <strong>Google Sheets API</strong> for your project.</li>
+            <li>Go to <a href="https://console.cloud.google.com/apis/credentials" data-ext>Credentials</a> → <strong>Create credentials → OAuth client ID</strong> → type <strong>Desktop app</strong>.</li>
+            <li>Paste the <strong>Client ID</strong> and <strong>Client secret</strong> here (or load the downloaded JSON), then click <strong>Sign in with Google</strong> and allow access.</li>
+          </ol>
+          <div class="row"><input id="in-gclient" type="text" placeholder="Client ID  (….apps.googleusercontent.com)" class="wide"></div>
+          <div class="row"><input id="in-gsecret" type="password" placeholder="Client secret  (GOCSPX-…)" class="wide"><button class="btn primary" id="google-signin">Sign in with Google</button><button class="btn" data-test="google">Test</button></div>
+          <div class="row"><button class="btn" id="google-other" hidden>Use a different Client ID</button><button class="btn" id="google-file">Load client JSON file…</button><button class="btn" id="google-signout">Sign out</button><span class="muted small" id="google-email"></span></div>
+          <div class="result" id="res-google"></div>
+        </div>
+
+        <div class="card pc-only" id="phone-card">
+          <h2><span class="dot ph"></span>Phone <span id="st-phone" class="badge"></span></h2>
+          <p class="muted small">Use this app on your iPhone. Scan once while this app is open: the phone gets this PC's connections and a saved copy of the app, then works by itself — even when this PC is off.</p>
+          <div class="row"><button class="btn primary" id="phone-toggle">Turn on phone access</button><span class="muted small" id="phone-count"></span></div>
+          <div class="phone-pair" id="phone-pair" hidden>
+            <img id="phone-qr" alt="QR code to open the app on your phone">
+            <div>
+              <ol>
+                <li>Open the iPhone <strong>Camera</strong> and point it at the code. Tap the link that appears.</li>
+                <li>In Safari, tap <strong>Share → Add to Home Screen</strong> to get an app icon.</li>
+              </ol>
+              <p class="muted small">Works on any network — Wi-Fi or mobile data. Nothing to install on the phone. The link changes when this app restarts; scan again then.</p>
+              <div class="muted small" id="phone-links"></div>
+              <div class="row"><button class="btn" id="phone-newkey" title="Phones you paired before will have to scan again">Unpair all phones</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="upd-box" class="upd-box" aria-labelledby="upd-title">
+    <h2 id="upd-title">Update</h2>
+    <p id="upd-note" class="muted">Checking…</p>
+    <div class="row"><button class="btn primary" id="upd-go" type="button" disabled>Update now</button><button class="btn ghost" id="upd-close" type="button">Close</button></div>
+  </dialog>
+  <!-- Revisions: always here. Shows how many videos are in Video Revision; rings only when a new one comes in, until it is opened -->
+  <button type="button" class="bell" id="bell" title="No videos in Video Revision" aria-label="Revisions">
+    <svg viewBox="0 0 46 50" aria-hidden="true"><defs><linearGradient id="bell-g" x1="0" x2="1" y2=".4"><stop stop-color="#ffd2c0"/><stop offset=".35" stop-color="#ff7a58"/><stop offset="1" stop-color="#7a2412"/></linearGradient></defs><circle class="clap" cx="23" cy="41" r="5" fill="#a83a20"/><path d="M23 5c-9 0-13 7-13 15 0 9-3 12-6 15-1 2 0 4 2 4h34c2 0 3-2 2-4-3-3-6-6-6-15 0-8-4-15-13-15z" fill="url(#bell-g)"/><circle cx="23" cy="5" r="3.5" fill="#ffb49c"/><path d="M15 14c1-4 3-6 6-6" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".8"/></svg>
+    <span class="bell-n" id="bell-n"></span>
+  </button>
+  <button type="button" class="bell-pop" id="bell-pop" hidden><b id="bell-title"></b><span id="bell-text"></span></button>
+  <div id="toast" class="toast"></div>
+  <script src="engine.js"></script>
+  <script src="solo.js"></script>
+  <script src="jobs.js"></script>
+  <script src="team.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
