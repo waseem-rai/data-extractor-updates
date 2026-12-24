@@ -200,10 +200,22 @@ const exceptLines = (text) => String(text || '').split(/[\n,]+/).map((s) => s.tr
 
 /* ----- Job 1: Airtable → Sheets (assign as a dated block) ----- */
 // "Samreen Fatima 3 · Rida Khan 1" — new codes per editor.
-const editorChips = (list) => (list && list.length && !(list.length === 1 && list[0].name === 'All')
-  ? el('div', { class: 'ed-chips' }, list.slice(0, 4).map((e) => el('span', { class: 'ed-chip' }, e.name, el('b', {}, e.count))),
-    list.length > 4 ? el('span', { class: 'ed-chip more', title: list.slice(4).map((e) => `${e.name} ${e.count}`).join('\n') }, `+${list.length - 4} more`) : null)
-  : null);
+// Four names show; "+9 more" opens the rest, "Show less" folds them again.
+const editorChips = (list) => {
+  if (!list || !list.length || (list.length === 1 && list[0].name === 'All')) return null;
+  const chips = list.map((e) => el('span', { class: 'ed-chip' }, e.name, el('b', {}, e.count)));
+  if (list.length <= 4) return el('div', { class: 'ed-chips' }, chips);
+  const box = el('div', { class: 'ed-chips' }), more = el('button', { class: 'ed-chip more', type: 'button' });
+  const paint = (open) => {
+    more.textContent = open ? 'Show less' : `+${list.length - 4} more`;
+    more.title = open ? '' : list.slice(4).map((e) => `${e.name} ${e.count}`).join('\n');
+    more.setAttribute('aria-expanded', open);
+    box.replaceChildren(...(open ? chips : chips.slice(0, 4)), more);
+  };
+  more.addEventListener('click', () => { paint(more.getAttribute('aria-expanded') !== 'true'); more.focus(); });
+  paint(false);
+  return box;
+};
 // New codes per Pub Date ("Thu 17 · 40"); a date outside the picked range is shown in red.
 const dateChips = (list, c = {}) => (list && list.length && list.some((d) => d.day)
   ? el('div', { class: 'ed-chips date-chips' }, el('span', { class: 'muted small' }, 'By Pub Date'), list.map((d) => {
