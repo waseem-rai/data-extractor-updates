@@ -1,5 +1,5 @@
 // Keeps the screens on the phone. Newest version when there is internet, saved copy when there is not.
-const CACHE = 'data-assign-solo-3f0feaccfd';
+const CACHE = 'data-assign-solo-26c43a2473';
 const FILES = ['./', 'styles.css', 'solo.css', 'fonts/manrope.woff2', 'engine.js', 'solo.js', 'jobs.js', 'team.js', 'app.js', 'assets/icon.svg', 'assets/icon.png'];
 const HOME = new URL('./', self.location).pathname;
 
