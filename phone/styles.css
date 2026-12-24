@@ -465,7 +465,9 @@ a:hover { border-bottom-color: #ff9a82; }
 .job .ed-chips { margin: 0 0 4px; }
 .job .ed-chip { font-size: 12px; padding: 3px 5px 3px 10px; border-radius: 6px; background: #1d1d20; border-color: transparent; }
 .job .ed-chip b { border-radius: 5px; }
-.job .ed-chip.more { padding: 3px 10px; color: var(--muted); }
+.job .ed-chip.more { padding: 3px 10px; color: var(--muted); font-family: inherit; line-height: inherit; cursor: pointer; user-select: none; }
+.job .ed-chip.more:hover { color: var(--text); }
+body.phone .job .ed-chip.more { padding: 9px 14px; }
 .card.job { display: flex; flex-direction: column; }
 .job > .job-head { order: 0; }
 .job > .jpanel[data-panel="pick"] { order: 1; }
