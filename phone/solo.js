@@ -1,7 +1,7 @@
 // Phone app that needs no laptop. Its address, updates and sign-ins are its own.
 // Sign-ins are kept only in this phone's storage; the published files contain none.
 (() => {
-  const engine = window.__engine, VERSION = '3f0feaccfd';
+  const engine = window.__engine, VERSION = '26c43a2473';
   const $1 = (s) => document.querySelector(s);
   const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
   const icon = () => Boolean(window.navigator.standalone) || matchMedia('(display-mode: standalone)').matches;
